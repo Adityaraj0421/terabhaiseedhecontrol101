@@ -1,0 +1,35 @@
+{
+    "manifest_version": 3,
+    "name": "Xbox Virtual Controller",
+    "version": "1.3",
+    "permissions": [
+        "scripting"
+    ],
+    "host_permissions": [
+        "*://www.xbox.com/*"
+    ],
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "inject.js"
+            ],
+            "matches": [
+                "*://www.xbox.com/*"
+            ]
+        }
+    ],
+    "content_scripts": [
+        {
+            "matches": [
+                "https://www.xbox.com/en-us/play",
+                "https://www.xbox.com/en-us/play/*",
+                "*://www.xbox.com/play*",
+                "*://www.xbox.com/*/play*"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "run_at": "document_start"
+        }
+    ]
+}
